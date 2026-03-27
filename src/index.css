@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0d0d0d;
+  color: #e6e6e6;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: rgba(255, 179, 0, 0.25);
+}
+
+@keyframes pare-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.pare-cursor {
+  animation: pare-blink 1s step-end infinite;
+}
+
+@keyframes pare-flicker {
+  0% { opacity: 0.2; }
+  8% { opacity: 0.85; }
+  12% { opacity: 0.35; }
+  20% { opacity: 1; }
+  28% { opacity: 0.55; }
+  36% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes pare-glitch {
+  0%, 100% { transform: translateX(0); text-shadow: 0 0 0 rgba(255,179,0,0.5); }
+  12% { transform: translateX(1px); text-shadow: -1px 0 0 rgba(255,179,0,0.35), 1px 0 0 rgba(230,230,230,0.2); }
+  24% { transform: translateX(-1px); text-shadow: 1px 0 0 rgba(255,179,0,0.35), -1px 0 0 rgba(230,230,230,0.2); }
+  32% { transform: translateX(0); text-shadow: 0 0 0 rgba(255,179,0,0.5); }
+}
+
+@keyframes pare-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pare-boot {
+  position: relative;
+  overflow: hidden;
+  animation: pare-flicker 1.5s steps(10, end);
+}
+
+.pare-glitch {
+  animation: pare-glitch 0.9s steps(8, end);
+}
+
+.pare-fade-in {
+  animation: pare-fade-in 0.6s ease-out both;
+  animation-delay: 0.2s;
+}
+
+.pare-crt-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 3px
+  );
+  mix-blend-mode: screen;
+}

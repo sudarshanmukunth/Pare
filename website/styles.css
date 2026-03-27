@@ -1,0 +1,109 @@
+:root {
+  --bg: #0d0d0d;
+  --panel: #111111;
+  --fg: #e6e6e6;
+  --muted: #8a8a8a;
+  --amber: #ffb300;
+  --line: #2b2b2b;
+  --ok: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, monospace;
+}
+
+.shell {
+  max-width: 920px;
+  margin: 30px auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-height: 75vh;
+}
+
+.shell-top {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.nav a {
+  color: var(--fg);
+  text-decoration: none;
+  margin-left: 16px;
+}
+
+.nav a.active {
+  color: var(--amber);
+}
+
+.screen {
+  padding: 18px;
+  line-height: 1.6;
+}
+
+.ascii {
+  color: var(--amber);
+  white-space: pre;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.prompt {
+  color: var(--amber);
+}
+
+.card {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: #0f0f0f;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--bg);
+  background: var(--amber);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.list {
+  margin: 8px 0 0 0;
+  padding: 0 0 0 18px;
+}
+
+code {
+  color: var(--amber);
+}
+
+.footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}

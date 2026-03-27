@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pare - Terminal Productivity App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="shell-top">
+        <div class="brand">Pare</div>
+        <nav class="nav">
+          <a class="active" href="./index.html">Home</a>
+          <a href="./downloads.html">Downloads</a>
+        </nav>
+      </header>
+
+      <section class="screen">
+<pre class="ascii">██████╗  █████╗ ██████╗ ███████╗
+██╔══██╗██╔══██╗██╔══██╗██╔════╝
+██████╔╝███████║██████╔╝█████╗
+██╔═══╝ ██╔══██║██╔══██╗██╔══╝
+██║     ██║  ██║██║  ██║███████╗
+╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝</pre>
+
+        <p><span class="prompt">❯</span> like "bear" but for your task list.</p>
+        <p class="muted">A keyboard-first terminal style productivity desktop app.</p>
+
+        <div class="card">
+          <p><span class="prompt">❯</span> Key capabilities</p>
+          <ul class="list">
+            <li>Tasks, notes, folders, today/week views</li>
+            <li>Search across tasks, notes, folders, and txtdocs</li>
+            <li>Inline terminal command UX + keyboard navigation</li>
+            <li>SQLite-backed desktop app (Electron)</li>
+          </ul>
+          <a class="btn" href="./downloads.html">Go To Downloads</a>
+        </div>
+
+        <div class="card">
+          <p><span class="prompt">❯</span> Why Pare?</p>
+          <ul class="list">
+            <li>Fast, distraction-free workflow with no mouse required</li>
+            <li>Everything in one screen: terminal + long-form txtdoc editor</li>
+            <li>Natural language due dates and powerful command search</li>
+            <li>Local-first data storage with SQLite on your machine</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <p><span class="prompt">❯</span> Popular commands</p>
+          <ul class="list">
+            <li><code>task add "ship update" due:friday</code></li>
+            <li><code>note "follow up with team #work"</code></li>
+            <li><code>txtdoc new "weekly review"</code></li>
+            <li><code>search "review work"</code></li>
+            <li><code>today</code> and <code>week</code></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <p><span class="prompt">❯</span> Built with</p>
+          <p class="muted">
+            Electron, React, TypeScript, Tailwind CSS, and better-sqlite3.
+            Packaged for macOS with Electron Forge.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
