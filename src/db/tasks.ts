@@ -1,14 +1,5 @@
-import { db } from './client'
+import { api } from './client'
 import type { Task } from '../types'
-
-type TaskRow = {
-  id: string
-  name: string
-  due: string | null
-  done: number
-  created_at: string
-  completed_at: string | null
-}
 
 function parseMaybeDate(v: string | null): Date | undefined {
   if (!v) return undefined
@@ -18,9 +9,7 @@ function parseMaybeDate(v: string | null): Date | undefined {
 }
 
 export async function getAllTasks(): Promise<Task[]> {
-  const rows = await db.all<TaskRow>(
-    'SELECT id, name, due, done, created_at, completed_at FROM tasks ORDER BY created_at ASC',
-  )
+  const rows = await api.tasks.list()
   return rows.map((r) => ({
     id: String(r.id),
     name: r.name,
@@ -32,36 +21,33 @@ export async function getAllTasks(): Promise<Task[]> {
 }
 
 export async function addTask(task: Task): Promise<void> {
-  await db.run(
-    'INSERT INTO tasks (id, name, due, done, created_at, completed_at) VALUES (?, ?, ?, ?, ?, ?)',
-    [
-      task.id,
-      task.name,
-      task.due ? task.due.toISOString() : null,
-      task.done ? 1 : 0,
-      task.createdAt.toISOString(),
-      task.completedAt ? task.completedAt.toISOString() : null,
-    ],
-  )
+  await api.tasks.add({
+    id: task.id,
+    name: task.name,
+    due: task.due ? task.due.toISOString() : null,
+    done: task.done ? 1 : 0,
+    created_at: task.createdAt.toISOString(),
+    completed_at: task.completedAt ? task.completedAt.toISOString() : null,
+  })
 }
 
 export async function updateTask(id: string, updates: Partial<Task>): Promise<void> {
   if (updates.done !== undefined) {
-    await db.run('UPDATE tasks SET done = ?, completed_at = ? WHERE id = ?', [
-      updates.done ? 1 : 0,
-      updates.done ? new Date().toISOString() : null,
+    await api.tasks.updateDone({
       id,
-    ])
+      done: updates.done ? 1 : 0,
+      completed_at: updates.done ? new Date().toISOString() : null,
+    })
   }
   if (updates.name !== undefined) {
-    await db.run('UPDATE tasks SET name = ? WHERE id = ?', [updates.name, id])
+    await api.tasks.updateName({ id, name: updates.name })
   }
   if (updates.due !== undefined) {
-    await db.run('UPDATE tasks SET due = ? WHERE id = ?', [updates.due ? updates.due.toISOString() : null, id])
+    await api.tasks.updateDue({ id, due: updates.due ? updates.due.toISOString() : null })
   }
 }
 
 export async function deleteTask(id: string): Promise<void> {
-  await db.run('DELETE FROM tasks WHERE id = ?', [id])
+  await api.tasks.delete({ id })
 }
 

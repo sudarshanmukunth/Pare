@@ -1,5 +1,5 @@
 import { extractTags } from '../utils/tagParser'
-import { db } from '../db/client'
+import { api } from '../db/client'
 
 export type Note = {
   id: string // padded numeric string (e.g. "001")
@@ -8,17 +8,13 @@ export type Note = {
   createdAt: Date
 }
 
-type MaxIdRow = { m: number }
-type NoteJoinRow = { id: string; content: string; created_at: string; tag: string | null }
-type FolderMetaRow = { note_id: string; tagCount: number }
-
 function formatNoteId(n: number) {
   return String(n).padStart(3, '0')
 }
 
 async function nextId(): Promise<string> {
   // SQLite note ids are stored as padded numeric strings. We generate the next one by reading max(id).
-  const row = await db.get<MaxIdRow>('SELECT COALESCE(MAX(CAST(id AS INTEGER)), 0) AS m FROM notes', [])
+  const row = await api.notes.maxId()
   const m = Number(row?.m ?? 0)
   return formatNoteId(m + 1)
 }
@@ -28,21 +24,16 @@ export async function addNote(content: string): Promise<Note> {
   const createdAt = new Date()
   const id = await nextId()
 
-  await db.run('INSERT INTO notes (id, content, created_at) VALUES (?, ?, ?)', [id, content, createdAt.toISOString()])
+  await api.notes.add({ id, content, created_at: createdAt.toISOString() })
   for (const tag of tags) {
-    await db.run('INSERT INTO note_tags (note_id, tag) VALUES (?, ?)', [id, tag])
+    await api.notes.addTag({ note_id: id, tag })
   }
 
   return { id, content, tags, createdAt }
 }
 
 export async function listNotes(): Promise<Note[]> {
-  const rows = await db.all<NoteJoinRow>(
-    `SELECT n.id, n.content, n.created_at, t.tag
-     FROM notes n
-     LEFT JOIN note_tags t ON n.id = t.note_id
-     ORDER BY n.created_at ASC`,
-  )
+  const rows = await api.notes.listJoin()
 
   const byId = new Map<string, Note>()
   for (const r of rows) {
@@ -67,18 +58,12 @@ export async function deleteFolder(tagName: string): Promise<{ deletedNotes: num
   const tag = tagName.replace(/^#/, '').toLowerCase()
   if (!tag) return { deletedNotes: 0, movedToInbox: 0 }
 
-  const meta = await db.all<FolderMetaRow>(
-    `SELECT note_id, COUNT(*) AS tagCount
-     FROM note_tags
-     WHERE tag = ?
-     GROUP BY note_id`,
-    [tag],
-  )
+  const meta = await api.notes.folderMeta(tag)
 
   const deletedNotes = meta.length
   const movedToInbox = meta.filter((r) => Number(r.tagCount) === 1).length
 
-  await db.run('DELETE FROM note_tags WHERE tag = ?', [tag])
+  await api.notes.deleteTagFromAll(tag)
   return { deletedNotes, movedToInbox }
 }
 
