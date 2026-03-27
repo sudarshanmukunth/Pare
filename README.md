@@ -1,77 +1,93 @@
-# React + TypeScript + Vite
+# Pare
+
+A keyboard-first, terminal-style productivity desktop app for managing tasks, notes, folders, and long-form text docs (`txtdoc`) from one command-driven interface.
+
+## Features
+
+- Terminal UX with command input, output history, and keyboard-first navigation
+- Tasks with natural language due dates (`today`, `friday`, `in 3 days`, etc.)
+- Notes with hashtag folders (auto-organized by tags)
+- `today` and `week` views for planning
+- `txtdoc` split editor for long-form writing
+- Search across tasks, notes, folders, and docs
+- Local-first persistence with SQLite (`better-sqlite3`) in Electron main process
+
+## Core Commands
+
+### Tasks
+
+- `task add "name" due:friday|today|tomorrow|YYYY-MM-DD`
+- `task list`
+- `task done <id>`
+
+### Notes and Folders
+
+- `note "your note here #tag"`
+- `note list`
+- `note list #tag`
+- `folder list`
+- `folder delete #tag`
+
+### Views
+
+- `today`
+- `week`
+
+### Docs
+
+- `txtdoc new "title"`
+- `txtdoc open D001`
+- `txtdoc list`
+- `:save`
+- `:discard`
+- `:close`
+
+### Search and Utility
+
+- `search "query"`
+- `search "query" --tasks|--notes|--tag #work`
+- `clear`
+- `help`
+
+## Platforms
+
+- **macOS**: supported, with DMG packaging via Electron Forge
+- **Windows**: maker script/config present (`make:win`), distribution can be built from the same project
+- **Linux**: zip maker is configured in Forge
+
+## Development
+
+```bash
+npm install
+npm run start
+```
+
+Useful scripts:
+
+- `npm run start` - run Electron app in dev mode
+- `npm run lint` - run ESLint
+- `npm run web:build` - build renderer bundle
+- `npm run make:mac` - build macOS DMG
+- `npm run make:win` - build Windows distributable
+- `npm run package` - package app without making installers
+
+## Installer Output
+
+macOS DMG output path:
+
+- `out/make/Pare.dmg`
+
+## Website
+
+A simple project website is included in:
+
+- `website/index.html`
+- `website/downloads.html`
 
 ## License
 
-This project is open source under the MIT License. See `LICENSE`.
+This project is open source under the MIT License.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Copyright (c) 2026 Sudarshan Mukunth
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+See `LICENSE` for full terms.
