@@ -3,6 +3,7 @@ import { Terminal } from './components/Terminal'
 import { DocEditor } from './components/DocEditor'
 import { SplitView } from './components/SplitView'
 import { BootAnimation } from './components/BootAnimation'
+import { DesktopShell } from './components/DesktopShell'
 import { addDoc, getAllDocs, getDoc as getDocById, updateDoc } from './db/docs'
 import { getAllTasks } from './db/tasks'
 import { listNotes } from './store/notes'
@@ -183,6 +184,7 @@ export default function App() {
       docContext={docContext}
       terminalInputRef={terminalInputRef}
       onRequestEditorFocus={() => editorTextareaRef.current?.focus()}
+      storageKey="pare:terminalLines:desktop:v1"
       startupStatus={{
         loading: isInitializing,
         error: initError,
@@ -196,24 +198,28 @@ export default function App() {
     return <BootAnimation />
   }
 
+  const terminalWorkspace = (
+    <SplitView
+      terminal={terminal}
+      editor={
+        openDocId && openDoc ? (
+          <DocEditor
+            doc={openDoc}
+            content={draftContent}
+            dirty={dirty}
+            onContentChange={setDraftContent}
+            onAutoSave={saveContent}
+            textareaRef={editorTextareaRef}
+            onRequestTerminalFocus={() => terminalInputRef.current?.focus()}
+          />
+        ) : null
+      }
+    />
+  )
+
   return (
-    <div className="h-full bg-bg text-fg font-mono">
-      <SplitView
-        terminal={terminal}
-        editor={
-          openDocId && openDoc ? (
-            <DocEditor
-              doc={openDoc}
-              content={draftContent}
-              dirty={dirty}
-              onContentChange={setDraftContent}
-              onAutoSave={saveContent}
-              textareaRef={editorTextareaRef}
-              onRequestTerminalFocus={() => terminalInputRef.current?.focus()}
-            />
-          ) : null
-        }
-      />
+    <div className="h-full">
+      <DesktopShell terminalApp={terminalWorkspace} />
     </div>
   )
 }

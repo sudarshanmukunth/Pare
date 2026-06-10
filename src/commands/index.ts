@@ -7,6 +7,7 @@ import { handleView } from './view'
 import { tokenize } from './tokenize'
 import { parseSearchCommand, runSearch } from './search'
 import { handleTxtdoc } from './txtdoc'
+import { handleClip } from './clip'
 
 export type { Ctx, LineKind, TerminalLine } from './types'
 
@@ -23,6 +24,11 @@ export function helpLines(): TerminalLine[] {
     out('  note "your note here #tag"'),
     out('  note list'),
     out('  note list #tag'),
+    out(''),
+    info('CLIPBOARD'),
+    out('  clip              — save clipboard as a note (smart: url / code / text)'),
+    out('  clip list         — last 20 clips'),
+    out('  clip <id>         — copy clip back to clipboard'),
     out(''),
     info('FOLDERS'),
     out('  folder list'),
@@ -68,6 +74,7 @@ export async function handleCommand(rawInput: string, ctx: Ctx): Promise<Termina
   if (cmd === 'help') return lines.concat(helpLines())
   if (cmd === 'task') return lines.concat(await handleTask(input, tokens, ctx))
   if (cmd === 'note') return lines.concat(await handleNote(input, tokens, ctx))
+  if (cmd === 'clip') return lines.concat(await handleClip(tokens, ctx))
   if (cmd === 'folder') return lines.concat(await handleFolder(tokens, ctx))
   if (cmd === 'today') return lines.concat(await handleView(tokens, ctx))
   if (cmd === 'week') return lines.concat(await handleView(tokens, ctx))

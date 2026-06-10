@@ -5,11 +5,11 @@ import { InputBar } from './InputBar'
 import { OutputLine } from './OutputLine'
 import { getSplashLines, getSplashLoadingLines, getSplashErrorLines } from '../utils/splash'
 
-const TERMINAL_LINES_KEY = 'pare:terminalLines:v1'
+const DEFAULT_TERMINAL_LINES_KEY = 'pare:terminalLines:v1'
 
-function loadTerminalLines(): TerminalLine[] | null {
+function loadTerminalLines(storageKey: string): TerminalLine[] | null {
   try {
-    const raw = localStorage.getItem(TERMINAL_LINES_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (!raw) return null
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return null
@@ -33,6 +33,8 @@ export function Terminal({
   terminalInputRef,
   onRequestEditorFocus,
   startupStatus,
+  storageKey = DEFAULT_TERMINAL_LINES_KEY,
+  forceSplashOnMount = false,
 }: {
   docContext?: Ctx['doc']
   terminalInputRef?: RefObject<HTMLInputElement | null>
@@ -44,8 +46,13 @@ export function Terminal({
     tasksPending: number
     notesSaved: number
   }
+  storageKey?: string
+  forceSplashOnMount?: boolean
 }) {
-  const initialSavedLines = useMemo(() => loadTerminalLines(), [])
+  const initialSavedLines = useMemo(
+    () => (forceSplashOnMount ? null : loadTerminalLines(storageKey)),
+    [forceSplashOnMount, storageKey],
+  )
   const [hasBootSavedLines] = useState(initialSavedLines !== null)
   const [input, setInput] = useState('')
   const [lines, setLines] = useState<TerminalLine[]>(() => initialSavedLines ?? [])
@@ -100,6 +107,8 @@ export function Terminal({
     patterns.add('today')
     patterns.add('week')
     patterns.add('search')
+    patterns.add('clip')
+    patterns.add('clip list')
 
     return Array.from(patterns)
   }, [])
@@ -151,11 +160,11 @@ export function Terminal({
 
   useEffect(() => {
     try {
-      localStorage.setItem(TERMINAL_LINES_KEY, JSON.stringify(lines))
+      localStorage.setItem(storageKey, JSON.stringify(lines))
     } catch {
       // ignore quota errors
     }
-  }, [lines])
+  }, [lines, storageKey])
 
   const displayLines = (() => {
     if (hasBootSavedLines || lines.length > 0) return lines
